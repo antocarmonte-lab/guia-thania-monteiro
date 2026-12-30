@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Bem-Estar | Thania Monteiro Massoterapeuta</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando Fontes Google: Cormorant Garamond (Títulos) e Inter (Corpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F2ECE4',
+                            200: '#E5D8C7',
+                            300: '#D4BFA5',
+                            800: '#5C4D3C',
+                            900: '#3D3226',
+                        },
+                        sage: {
+                            50: '#F4F7F4',
+                            100: '#E3EAE3',
+                            500: '#6B826B',
+                            600: '#556B55',
+                            700: '#425442',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #3D3226;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Esconder barra de rolagem nas abas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animação suave de entrada */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased pb-24">
+
+    <!-- Container Principal (Formato Mobile-First / App) -->
+    <div class="max-w-md mx-auto min-h-screen bg-sand-50 shadow-2xl relative overflow-x-hidden">
+
+        <!-- Cabeçalho / Hero -->
+        <header class="relative bg-sage-700 text-sand-50 rounded-b-3xl overflow-hidden shadow-lg">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center"></div>
+            <!-- Botão Compartilhar -->
+            <button onclick="shareGuide()" title="Compartilhar Guia" class="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-sand-50 border border-white/20 transition-all active:scale-95">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+            </button>
+            <div class="relative z-10 px-6 pt-10 pb-8 text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-sand-100/20 backdrop-blur-sm border-2 border-sand-100/60 mb-4 overflow-hidden shadow-md">
+                    <img src="thania.jpg" alt="Thania Monteiro" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-sand-100 hidden"></i>
+                </div>
+                <p class="text-xs uppercase tracking-[0.25em] text-sand-200 mb-1">Guia de Experiências</p>
+                <h1 class="font-serif text-4xl font-semibold tracking-wide text-white mb-2">Thania Monteiro</h1>
+                <p class="text-sm text-sand-100/90 font-light max-w-xs mx-auto">
+                    Massoterapia & Bem-Estar em Porto Seguro
+                </p>
+                <div class="mt-4 inline-flex items-center gap-1.5 text-xs bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full text-sand-100 border border-white/15">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>Porto Seguro, Bahia</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de Navegação por Abas -->
+        <nav class="sticky top-0 z-30 bg-sand-50/95 backdrop-blur-md border-b border-sand-200/70 px-4 py-3">
+            <div class="flex gap-2 overflow-x-auto no-scrollbar" id="tabs">
+                <button onclick="switchTab('dayspa')" data-tab="dayspa" class="tab-btn active whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-sage-600 text-white shadow-sm">
+                    Day Spa
+                </button>
+                <button onclick="switchTab('tratamentos')" data-tab="tratamentos" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand-100 text-sand-800 hover:bg-sand-200">
+                    Tratamentos
+                </button>
+                <button onclick="switchTab('sobre')" data-tab="sobre" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand-100 text-sand-800 hover:bg-sand-200">
+                    Quem Sou
+                </button>
+                <button onclick="switchTab('guia')" data-tab="guia" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand-100 text-sand-800 hover:bg-sand-200">
+                    O Espaço
+                </button>
+            </div>
+        </nav>
+
+        <!-- Conteúdo das Abas -->
+        <main class="px-5 py-6">
+
+            <!-- ABA 1: DAY SPA -->
+            <section id="tab-dayspa" class="tab-content fade-in space-y-5">
+                <div class="mb-2">
+                    <h2 class="font-serif text-2xl font-semibold text-sand-900">Rituais de Day Spa</h2>
+                    <p class="text-sm text-sand-800/80">Experiências completas criadas para desacelerar corpo, mente e emoções.</p>
+                </div>
+
+                <!-- Card Despertar -->
+                <div onclick="openModal('Day Spa Despertar', 'Uma experiência de relaxamento que começa com um agradável escalda-pés, passa pela leveza da reflexologia podal e se completa com uma massagem que renova corpo e mente. Ideal para quem deseja aliviar o estresse e recuperar as energias.', ['Escalda-pés aromático', 'Reflexologia Podal', 'Massagem completa', 'Aromaterapia e chá relaxante'])" class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200/60 hover:shadow-md transition-all cursor-pointer group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full">Renovação</span>
+                        <i data-lucide="sun" class="w-5 h-5 text-sand-300 group-hover:text-sage-600 transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-sand-900 mb-1">Despertar</h3>
+                    <p class="text-sm text-sand-800/80 leading-relaxed mb-3">
+                        Escalda-pés, reflexologia podal e massagem renovadora para aliviar o estresse e recuperar as energias.
+                    </p>
+                    <div class="flex items-center text-xs font-medium text-sage-700 gap-1">
+                        <span>Ver detalhes e agendar</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Card Vitalis -->
+                <div onclick="openModal('Day Spa Vitalis', 'Uma jornada de bem-estar que começa no aconchego do ofurô aquecido e segue para a maca em um ritual que combina diferentes técnicas de massagem em perfeita harmonia. Um atendimento completo para restaurar corpo, mente e emoções.', ['Banho de Ofurô aquecido', 'Ritual combinado de massagens', 'Aromaterapia personalizada', 'Música relaxante'])" class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200/60 hover:shadow-md transition-all cursor-pointer group">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-sage-600 bg-sage-50 px-2.5 py-1 rounded-full">Com Ofurô</span>
+                        <i data-lucide="droplets" class="w-5 h-5 text-sand-300 group-hover:text-sage-600 transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-sand-900 mb-1">Vitalis</h3>
+                    <p class="text-sm text-sand-800/80 leading-relaxed mb-3">
+                        Começa no aconchego do ofurô aquecido e segue para a maca com técnicas combinadas em perfeita harmonia.
+                    </p>
+                    <div class="flex items-center text-xs font-medium text-sage-700 gap-1">
+                        <span>Ver detalhes e agendar</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Card Sintonia -->
+                <div onclick="openModal('Day Spa Sintonia (Casal)', 'Criado especialmente para casais, o Sintonia oferece uma experiência simultânea de relaxamento. Enquanto um desfruta do calor e da tranquilidade do ofurô aquecido, o outro recebe uma massagem terapêutica na maca.', ['Experiência especial para 2 pessoas', 'Ofurô aquecido simultâneo', 'Massagem terapêutica na maca', 'Ambiente climatizado e acolhedor'])" class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200/60 hover:shadow-md transition-all cursor-pointer group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-sage-50 rounded-bl-full -z-0 opacity-60"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200/50">Especial Casais</span>
+                            <i data-lucide="heart" class="w-5 h-5 text-sand-300 group-hover:text-rose-400 transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-sand-900 mb-1">Sintonia</h3>
+                        <p class="text-sm text-sand-800/80 leading-relaxed mb-3">
+                            Enquanto um desfruta do ofurô aquecido, o outro recebe uma massagem terapêutica na maca.
+                        </p>
+                        <div class="flex items-center text-xs font-medium text-sage-700 gap-1">
+                            <span>Ver detalhes e agendar</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inclusos -->
+                <div class="bg-sage-50 rounded-2xl p-4 border border-sage-100 mt-4">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-sage-700 mb-3 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Todos os Day Spas incluem
+                    </h4>
+                    <ul class="grid grid-cols-2 gap-2 text-xs text-sand-800">
+                        <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span> Atendimento personalizado</li>
+                        <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span> Ambiente climatizado</li>
+                        <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span> Aromaterapia</li>
+                        <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span> Música relaxante</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ABA 2: TRATAMENTOS -->
+            <section id="tab-tratamentos" class="tab-content hidden fade-in space-y-4">
+                <div class="mb-2">
+                    <h2 class="font-serif text-2xl font-semibold text-sand-900">Menu de Tratamentos</h2>
+                    <p class="text-sm text-sand-800/80">Toque em uma terapia para saber mais e agendar.</p>
+                </div>
+
+                <!-- Busca -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-sand-800/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" onkeyup="filterTreatments()" placeholder="Buscar massagem, terapia..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40 focus:border-sage-500">
+                </div>
+
+                <!-- Filtros Rápidos por Categoria -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+                    <button onclick="setCategory('Todos', this)" class="cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white shadow-sm transition-all">Todos</button>
+                    <button onclick="setCategory('Terapêutica & Relaxamento', this)" class="cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 transition-all">Relaxamento</button>
+                    <button onclick="setCategory('Orientais', this)" class="cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 transition-all">Orientais</button>
+                    <button onclick="setCategory('Especiais & Sensoriais', this)" class="cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 transition-all">Sensoriais</button>
+                    <button onclick="setCategory('Estética & Saúde', this)" class="cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 transition-all">Estética</button>
+                    <button onclick="setCategory('Energéticas & Holísticas', this)" class="cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 transition-all">Energéticas</button>
+                </div>
+
+                <!-- Lista de Tratamentos (Gerada via JS) -->
+                <div id="treatments-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ABA 3: SOBRE / QUEM SOU -->
+            <section id="tab-sobre" class="tab-content hidden fade-in space-y-5">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200/60 text-center">
+                    <div class="w-28 h-28 rounded-full mx-auto mb-4 bg-sand-200 border-4 border-sand-50 shadow-md overflow-hidden flex items-center justify-center">
+                        <img src="thania.jpg" alt="Thania Monteiro" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i data-lucide="flower-2" class="w-10 h-10 text-sage-600 hidden"></i>
+                    </div>
+                    <h2 class="font-serif text-3xl font-semibold text-sand-900 mb-1">Thania Monteiro</h2>
+                    <p class="text-xs uppercase tracking-widest text-sage-600 font-medium mb-4">Massoterapeuta & Terapeuta Holística</p>
+                    <p class="text-sm text-sand-800/90 leading-relaxed text-left space-y-3">
+                        <span class="block">“Sou Thania Monteiro, e para mim, cuidar de você é uma missão de vida. Minha jornada na massoterapia começou de forma especial e determinada.”</span>
+                        <span class="block">“Cheguei ao Japão nos anos 90, mas foi em 2005 que dei o primeiro passo nessa caminhada, iniciando meus estudos com os melhores mestres japoneses e tailandeses.”</span>
+                    </p>
+                </div>
+
+                <!-- Depoimentos -->
+                <div>
+                    <h3 class="font-serif text-2xl font-semibold text-sand-900 mb-3 px-1">O que dizem os clientes</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-2xl border border-sand-200/60 shadow-sm">
+                            <div class="flex text-amber-400 mb-1.5">★★★★★</div>
+                            <p class="text-sm text-sand-800/90 italic mb-2">"A Thania é maravilhosa. Como faço esporte todos os dias e corro todas as semanas tinha imensas contraturas. Tirou todinhas, saí leve e relaxada."</p>
+                            <p class="text-xs font-semibold text-sand-900">— Luisa Regadas</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-sand-200/60 shadow-sm">
+                            <div class="flex text-amber-400 mb-1.5">★★★★★</div>
+                            <p class="text-sm text-sand-800/90 italic mb-2">"Fiz as massagens com ela na minha estadia em Porto Seguro, e ganhei uma amiga, pois além de fazer o seu trabalho com excelência, passa tudo de forma clara e atenciosa!"</p>
+                            <p class="text-xs font-semibold text-sand-900">— Daiane Gisele</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-sand-200/60 shadow-sm">
+                            <div class="flex text-amber-400 mb-1.5">★★★★★</div>
+                            <p class="text-sm text-sand-800/90 italic mb-2">"Gente, essa mulher tem mãos de fada. Experiência simplesmente perfeita!"</p>
+                            <p class="text-xs font-semibold text-sand-900">— Viviane Bispo</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 4: O ESPAÇO / GUIA -->
+            <section id="tab-guia" class="tab-content hidden fade-in space-y-4">
+                <div class="mb-2">
+                    <h2 class="font-serif text-2xl font-semibold text-sand-900">Guia do Espaço</h2>
+                    <p class="text-sm text-sand-800/80">Tudo o que você precisa saber antes da sua sessão.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-white p-4 rounded-2xl border border-sand-200/60 flex items-start gap-3.5">
+                        <div class="p-2.5 bg-sage-50 rounded-xl text-sage-600">
+                            <i data-lucide="wind" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm text-sand-900">Ambiente Climatizado</h3>
+                            <p class="text-xs text-sand-800/80 mt-0.5 leading-relaxed">Espaço preparado com temperatura agradável, aromaterapia e som suave em qualquer época do ano.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-sand-200/60 flex items-start gap-3.5">
+                        <div class="p-2.5 bg-sage-50 rounded-xl text-sage-600">
+                            <i data-lucide="car" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm text-sand-900">Facilidade para Estacionar</h3>
+                            <p class="text-xs text-sand-800/80 mt-0.5 leading-relaxed">Localizado em bairro calmo e pouco movimentado em Porto Seguro, garantindo conforto e tranquilidade ao chegar.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-sand-200/60 flex items-start gap-3.5">
+                        <div class="p-2.5 bg-sage-50 rounded-xl text-sage-600">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm text-sand-900">Horário de Atendimento</h3>
+                            <p class="text-xs text-sand-800/80 mt-0.5 leading-relaxed">Atendimento das 09:00 às 18:00. Recomendamos chegar com 10 minutos de antecedência para desacelerar e aproveitar cada minuto.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Localização / Google Maps -->
+                    <div class="bg-white p-4 rounded-2xl border border-sand-200/60 flex items-start gap-3.5">
+                        <div class="p-2.5 bg-sage-50 rounded-xl text-sage-600">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-sm text-sand-900">Onde Estamos</h3>
+                            <p class="text-xs text-sand-800/80 mt-0.5 leading-relaxed">Av. Beira-Mar 8323, Taperapuan, Orla Norte — Porto Seguro, BA</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-2.5">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Beira-Mar+8323+Taperapuan+Porto+Seguro+BA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium text-sage-700 hover:underline">
+                                    Abrir no Maps <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                                <button onclick="copyAddress()" class="inline-flex items-center gap-1 text-[11px] font-medium text-sand-800 bg-sand-100 hover:bg-sand-200 px-2.5 py-1 rounded-lg transition-colors">
+                                    <i data-lucide="copy" class="w-3 h-3"></i> Copiar endereço
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Site Oficial -->
+                <a href="https://thaniamonteiro.com.br/" target="_blank" rel="noopener noreferrer" class="mt-4 flex items-center justify-between bg-sand-100 hover:bg-sand-200 transition-colors p-4 rounded-2xl border border-sand-200">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="globe" class="w-5 h-5 text-sand-800"></i>
+                        <div>
+                            <p class="text-sm font-semibold text-sand-900">Visitar site oficial</p>
+                            <p class="text-xs text-sand-800/70">thaniamonteiro.com.br</p>
+                        </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-sand-800"></i>
+                </a>
+
+                <!-- Card Instagram -->
+                <a href="https://www.instagram.com/thaniamonteiromassoterapeuta/" target="_blank" rel="noopener noreferrer" class="mt-3 flex items-center justify-between bg-sand-100 hover:bg-sand-200 transition-colors p-4 rounded-2xl border border-sand-200">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="instagram" class="w-5 h-5 text-sand-800"></i>
+                        <div>
+                            <p class="text-sm font-semibold text-sand-900">Seguir no Instagram</p>
+                            <p class="text-xs text-sand-800/70">@thaniamonteiromassoterapeuta</p>
+                        </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-sand-800"></i>
+                </a>
+            </section>
+
+        </main>
+
+        <!-- Barra Flutuante de Agendamento (WhatsApp) -->
+        <div class="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none">
+            <div class="w-full max-w-md px-5 pb-5 pointer-events-auto">
+                <a id="floating-wa-btn" href="https://wa.me/557399815110?text=Olá%20Thania!%20Vi%20seu%20guia%20de%20bem-estar%20e%20gostaria%20de%20agendar%20um%20horário." target="_blank" rel="noopener noreferrer" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-medium py-3.5 px-6 rounded-2xl shadow-xl shadow-sage-900/20 flex items-center justify-center gap-2.5 transition-transform active:scale-95">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Agendar pelo WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Modal de Detalhes do Tratamento -->
+        <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-sand-900/50 backdrop-blur-sm p-0 sm:p-4">
+            <div class="bg-sand-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl transform transition-all max-h-[85vh] overflow-y-auto">
+                <div class="w-12 h-1.5 bg-sand-300 rounded-full mx-auto mb-5 sm:hidden"></div>
+                <div class="flex justify-between items-start mb-3">
+                    <h3 id="modal-title" class="font-serif text-3xl font-semibold text-sand-900">Título</h3>
+                    <button onclick="closeModal()" class="p-2 rounded-full bg-sand-100 hover:bg-sand-200 text-sand-800 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <p id="modal-desc" class="text-sm text-sand-800/90 leading-relaxed mb-5"></p>
+                
+                <div id="modal-highlights-container" class="bg-white rounded-2xl p-4 border border-sand-200/70 mb-6 hidden">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sage-700 mb-2.5">O que inclui / Benefícios</p>
+                    <ul id="modal-highlights" class="space-y-1.5 text-sm text-sand-800"></ul>
+                </div>
+
+                <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-medium py-3.5 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Agendar este tratamento</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Toast de Notificação (substitui alert) -->
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-sand-900 text-sand-50 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-sage-400"></i>
+            <span id="toast-msg">Ação realizada!</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Número do WhatsApp oficial da Thania Monteiro
+        const WHATSAPP_NUMBER = "557399815110";
+        let currentCategory = 'Todos';
+
+        // Lista completa de tratamentos
+        const treatments = [
+            {
+                name: "Massagem Relaxante",
+                cat: "Terapêutica & Relaxamento",
+                desc: "Promove relaxamento profundo, redução do estresse e sensação de leveza, combinando técnicas suaves e eficazes.",
+                highlights: ["Alívio imediato do estresse", "Melhora da qualidade do sono", "Sensação profunda de bem-estar"]
+            },
+            {
+                name: "Massagem Desportiva",
+                cat: "Terapêutica & Relaxamento",
+                desc: "Indicada para quem pratica atividades físicas, auxilia na recuperação muscular, alívio de contraturas e prevenção de lesões.",
+                highlights: ["Soltura de contraturas", "Recuperação muscular", "Alívio de tensões"]
+            },
+            {
+                name: "Shiatsu",
+                cat: "Orientais",
+                desc: "Técnica milenar japonesa que aplica pressão com os dedos em pontos específicos para equilibrar a energia vital e aliviar dores.",
+                highlights: ["Equilíbrio energético", "Alívio de dores musculares", "Tradição japonesa"]
+            },
+            {
+                name: "Reflexologia Podal",
+                cat: "Orientais",
+                desc: "Técnica milenar que trabalha pontos específicos dos pés para estimular órgãos e promover equilíbrio físico e emocional.",
+                highlights: ["Estímulo de pontos reflexos", "Melhora da circulação", "Relaxamento imediato"]
+            },
+            {
+                name: "Ventosaterapia",
+                cat: "Especiais & Sensoriais",
+                desc: "Melhora a circulação, promove relaxamento muscular e auxilia na eliminação de toxinas, trazendo leveza e bem-estar.",
+                highlights: ["Melhora da circulação sanguínea", "Liberação miofascial", "Eliminação de toxinas"]
+            },
+            {
+                name: "Drenagem Linfática",
+                cat: "Estética & Saúde",
+                desc: "Técnica suave que reduz a retenção de líquidos, melhora a circulação e auxilia na desintoxicação do organismo.",
+                highlights: ["Redução de inchaços", "Estímulo do sistema linfático", "Sensação de leveza"]
+            },
+            {
+                name: "Reiki",
+                cat: "Energéticas & Holísticas",
+                desc: "Promove equilíbrio energético, relaxamento profundo e bem-estar físico, mental e emocional, liberando tensões.",
+                highlights: ["Harmonização energética", "Paz mental e emocional", "Técnica suave e acolhedora"]
+            },
+            {
+                name: "Alinhamento de Chakras",
+                cat: "Energéticas & Holísticas",
+                desc: "Equilibra seus centros energéticos, promovendo saúde física, emocional e espiritual, com técnicas suaves e eficazes.",
+                highlights: ["Equilíbrio dos centros de energia", "Conexão interior", "Bem-estar integral"]
+            },
+            {
+                name: "Florais de Bach",
+                cat: "Energéticas & Holísticas",
+                desc: "Os Florais de Bach auxiliam no equilíbrio emocional, redução do estresse e promoção de harmonia mental natural.",
+                highlights: ["Equilíbrio emocional", "Tratamento natural", "Apoio contra ansiedade"]
+            }
+        ];
+
+        // Renderizar lista de tratamentos na aba Tratamentos
+        function renderTreatments(list) {
+            const container = document.getElementById('treatments-list');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-sm text-sand-800/70">
+                        Nenhum tratamento encontrado para essa busca.
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-sand-200/60 hover:shadow-md transition-all cursor-pointer flex justify-between items-center gap-3';
+                card.onclick = () => openModal(t.name, t.desc, t.highlights);
+                card.innerHTML = `
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider font-semibold text-sage-600">${t.cat}</span>
+                        <h3 class="font-serif text-xl font-semibold text-sand-900 leading-tight mt-0.5">${t.name}</h3>
+                        <p class="text-xs text-sand-800/80 mt-1 line-clamp-2">${t.desc}</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-sand-300 shrink-0"></i>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Filtro de busca e categoria
+        function setCategory(cat, btnElement) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = 'cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 transition-all';
+            });
+            btnElement.className = 'cat-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white shadow-sm transition-all';
+            filterTreatments();
+        }
+
+        function filterTreatments() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = treatments.filter(t => {
+                const matchesCat = currentCategory === 'Todos' || t.cat === currentCategory;
+                const matchesQuery = t.name.toLowerCase().includes(query) || 
+                                     t.desc.toLowerCase().includes(query) || 
+                                     t.cat.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+            renderTreatments(filtered);
+        }
+
+        // Mostrar notificação suave (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // Copiar endereço para a área de transferência
+        function copyAddress() {
+            const address = "Av. Beira-Mar 8323, Taperapuan, Orla Norte, Porto Seguro - BA";
+            const el = document.createElement('textarea');
+            el.value = address;
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast('Endereço copiado!');
+            } catch (err) {
+                showToast('Não foi possível copiar.');
+            }
+            document.body.removeChild(el);
+        }
+
+        // Compartilhar o guia
+        function shareGuide() {
+            const shareData = {
+                title: 'Guia de Bem-Estar | Thania Monteiro',
+                text: 'Conheça os Day Spas e tratamentos da Thania Monteiro em Porto Seguro!',
+                url: window.location.href
+            };
+            if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+            } else {
+                const el = document.createElement('textarea');
+                el.value = window.location.href;
+                document.body.appendChild(el);
+                el.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Link do guia copiado!');
+                } catch (err) {
+                    showToast('Copie o link na barra do navegador.');
+                }
+                document.body.removeChild(el);
+            }
+        }
+
+        // Troca de abas
+        function switchTab(tabId) {
+            // Esconde todas as seções
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Mostra a seção selecionada
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Atualiza estilo dos botões
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'tab-btn active whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-sage-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand-100 text-sand-800 hover:bg-sand-200';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Controle do Modal
+        function openModal(title, desc, highlights = []) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+
+            const hlContainer = document.getElementById('modal-highlights-container');
+            const hlList = document.getElementById('modal-highlights');
+            hlList.innerHTML = '';
+
+            if (highlights && highlights.length > 0) {
+                hlContainer.classList.remove('hidden');
+                highlights.forEach(text => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center gap-2';
+                    li.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-sage-600"></i> <span>${text}</span>`;
+                    hlList.appendChild(li);
+                });
+            } else {
+                hlContainer.classList.add('hidden');
+            }
+
+            const msg = encodeURIComponent(`Olá Thania! Vi o guia de bem-estar e gostaria de agendar: *${title}*.`);
+            document.getElementById('modal-wa-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fechar modal clicando fora
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') closeModal();
+        });
+
+        // Inicialização
+        window.onload = () => {
+            renderTreatments(treatments);
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
